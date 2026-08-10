@@ -1,0 +1,1448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>LaVi's Beauty Parlour & Nail Studio | Best Salon in Bangalore</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg-body: #FAF7F2;
+            --bg-card: #FFFFFF;
+            --primary-dark: #2A1E1A;
+            --primary-gold: #C59B27;
+            --primary-rose: #E8B4B8;
+            --rose-light: #FFF0F2;
+            --gold-light: #FAF3E0;
+            --text-main: #1F1917;
+            --text-muted: #6E6763;
+            --border-light: #EFE7DE;
+            --whatsapp-green: #25D366;
+            --whatsapp-dark: #128C7E;
+            --shadow-soft: 0 10px 30px rgba(42, 30, 26, 0.05);
+            --shadow-floating: 0 12px 35px rgba(0, 0, 0, 0.15);
+            --radius-lg: 20px;
+            --radius-md: 14px;
+            --radius-pill: 50px;
+            --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 80px;
+        }
+
+        body {
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            line-height: 1.5;
+            padding-bottom: 90px; /* Space for floating mobile bar */
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, .brand-font {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* --- STICKY NAVBAR --- */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(250, 247, 242, 0.92);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            z-index: 1000;
+            border-bottom: 1px solid var(--border-light);
+            padding: 0.8rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-box {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .logo-box img {
+            height: 42px;
+            width: auto;
+            border-radius: 6px;
+            object-fit: contain;
+        }
+
+        .logo-fallback {
+            width: 42px;
+            height: 42px;
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary-gold));
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-family: 'Playfair Display', serif;
+            border-radius: 10px;
+            font-size: 1.2rem;
+        }
+
+        .logo-text-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo-title {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+            line-height: 1.1;
+        }
+
+        .logo-sub {
+            font-size: 0.68rem;
+            color: var(--primary-gold);
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            font-weight: 600;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 1.8rem;
+            align-items: center;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: var(--text-main);
+            font-weight: 500;
+            font-size: 0.92rem;
+            transition: var(--transition);
+        }
+
+        .nav-link:hover {
+            color: var(--primary-gold);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.4rem;
+            color: var(--primary-dark);
+            cursor: pointer;
+            padding: 5px;
+        }
+
+        /* Mobile Drawer Nav */
+        .mobile-drawer {
+            position: fixed;
+            top: 60px;
+            left: 0;
+            width: 100%;
+            background: var(--bg-card);
+            border-bottom: 1px solid var(--border-light);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+            display: none;
+            flex-direction: column;
+            padding: 1rem 5%;
+            z-index: 999;
+        }
+
+        .mobile-drawer.active {
+            display: flex;
+        }
+
+        .mobile-drawer a {
+            padding: 12px 0;
+            text-decoration: none;
+            color: var(--text-main);
+            font-weight: 600;
+            border-bottom: 1px solid var(--bg-body);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .mobile-drawer a i {
+            color: var(--primary-gold);
+        }
+
+        /* --- HERO SECTION --- */
+        .hero-section {
+            padding: 6.5rem 5% 3rem;
+            text-align: center;
+            background: radial-gradient(circle at top, #FFF8F0 0%, var(--bg-body) 70%);
+        }
+
+        .hero-badge-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-light);
+            padding: 6px 16px;
+            border-radius: var(--radius-pill);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+            margin-bottom: 1.2rem;
+        }
+
+        .hero-badge-pill span {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--primary-dark);
+        }
+
+        .hero-title {
+            font-size: 2.3rem;
+            color: var(--primary-dark);
+            line-height: 1.25;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .hero-title span {
+            color: var(--primary-gold);
+            font-style: italic;
+        }
+
+        .hero-description {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            max-width: 550px;
+            margin: 0 auto 1.8rem;
+        }
+
+        .hero-highlights {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+        }
+
+        .tag-chip {
+            background: var(--gold-light);
+            color: #8A6508;
+            font-size: 0.78rem;
+            font-weight: 600;
+            padding: 6px 12px;
+            border-radius: var(--radius-pill);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .hero-actions {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .btn-gold {
+            background: linear-gradient(135deg, var(--primary-gold), #A8811A);
+            color: #FFFFFF;
+            border: none;
+            padding: 12px 24px;
+            border-radius: var(--radius-pill);
+            font-weight: 600;
+            font-size: 0.92rem;
+            cursor: pointer;
+            box-shadow: 0 6px 20px rgba(197, 155, 39, 0.3);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .btn-gold:active {
+            transform: scale(0.98);
+        }
+
+        .btn-outline-dark {
+            background: transparent;
+            color: var(--primary-dark);
+            border: 1.5px solid var(--primary-dark);
+            padding: 12px 24px;
+            border-radius: var(--radius-pill);
+            font-weight: 600;
+            font-size: 0.92rem;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        /* --- SECTION COMMON --- */
+        section {
+            padding: 3.5rem 5%;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 2.2rem;
+        }
+
+        .section-subtitle {
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: var(--primary-gold);
+            margin-bottom: 6px;
+            display: block;
+        }
+
+        .section-title {
+            font-size: 1.85rem;
+            color: var(--primary-dark);
+            line-height: 1.25;
+        }
+
+        /* --- SERVICES SECTION WITH LOGOS/ICONS --- */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.2rem;
+        }
+
+        .service-card {
+            background: var(--bg-card);
+            border-radius: var(--radius-md);
+            padding: 1.5rem;
+            box-shadow: var(--shadow-soft);
+            border: 1px solid var(--border-light);
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-logo-box {
+            width: 58px;
+            height: 58px;
+            min-width: 58px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, #FFF6E5 0%, #FFEAD0 100%);
+            border: 1px solid rgba(197, 155, 39, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.03);
+        }
+
+        /* Stylized Service Logos / Vector Badges */
+        .service-logo-box svg {
+            width: 32px;
+            height: 32px;
+            fill: var(--primary-gold);
+        }
+
+        .service-info {
+            flex: 1;
+        }
+
+        .service-name {
+            font-size: 1.1rem;
+            color: var(--primary-dark);
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .service-desc {
+            font-size: 0.83rem;
+            color: var(--text-muted);
+            line-height: 1.4;
+            margin-bottom: 10px;
+        }
+
+        .service-book-btn {
+            background: none;
+            border: none;
+            color: var(--primary-gold);
+            font-weight: 700;
+            font-size: 0.8rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 0;
+        }
+
+        /* Beautician Course Special Card */
+        .course-card {
+            background: linear-gradient(135deg, var(--primary-dark) 0%, #3D2B26 100%);
+            color: #FFFFFF;
+            border-radius: var(--radius-lg);
+            padding: 1.8rem 1.5rem;
+            margin-top: 2rem;
+            position: relative;
+            box-shadow: var(--shadow-floating);
+            overflow: hidden;
+        }
+
+        .course-card::before {
+            content: '';
+            position: absolute;
+            top: -30px;
+            right: -30px;
+            width: 120px;
+            height: 120px;
+            background: rgba(197, 155, 39, 0.15);
+            border-radius: 50%;
+        }
+
+        .course-tag {
+            background: var(--primary-gold);
+            color: #000;
+            font-weight: 700;
+            font-size: 0.68rem;
+            padding: 4px 10px;
+            border-radius: 4px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+
+        .course-title {
+            font-size: 1.35rem;
+            color: #FFF;
+            margin-bottom: 8px;
+        }
+
+        .course-desc {
+            font-size: 0.85rem;
+            color: #E2D9D5;
+            margin-bottom: 14px;
+            line-height: 1.45;
+        }
+
+        .course-features {
+            list-style: none;
+            margin-bottom: 1.2rem;
+        }
+
+        .course-features li {
+            font-size: 0.8rem;
+            color: #F3ECE8;
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .course-features li i {
+            color: var(--primary-gold);
+        }
+
+        /* --- GALLERY GRID --- */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
+
+        @media (min-width: 768px) {
+            .gallery-grid {
+                grid-template-columns: repeat(4, 1fr);
+                gap: 16px;
+            }
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            aspect-ratio: 1 / 1;
+            background: #E8E1D9;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.4s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.06);
+        }
+
+        .gallery-overlay-tag {
+            position: absolute;
+            bottom: 8px;
+            left: 8px;
+            background: rgba(42, 30, 26, 0.75);
+            backdrop-filter: blur(4px);
+            color: #FFF;
+            font-size: 0.65rem;
+            font-weight: 600;
+            padding: 3px 8px;
+            border-radius: 6px;
+        }
+
+        /* --- LOCATION SECTION --- */
+        .location-card {
+            background: var(--bg-card);
+            border-radius: var(--radius-lg);
+            padding: 1.5rem;
+            box-shadow: var(--shadow-soft);
+            border: 1px solid var(--border-light);
+            margin-bottom: 1.2rem;
+        }
+
+        .info-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 1rem;
+        }
+
+        .info-row:last-child {
+            margin-bottom: 0;
+        }
+
+        .info-icon {
+            width: 36px;
+            height: 36px;
+            min-width: 36px;
+            background: var(--rose-light);
+            color: var(--primary-rose);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.95rem;
+        }
+
+        .info-content strong {
+            display: block;
+            font-size: 0.88rem;
+            color: var(--primary-dark);
+            margin-bottom: 2px;
+        }
+
+        .info-content p {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+        }
+
+        .map-container {
+            width: 100%;
+            height: 250px;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-soft);
+            border: 1px solid var(--border-light);
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        /* --- REVIEWS SECTION --- */
+        .reviews-summary {
+            background: var(--bg-card);
+            border-radius: var(--radius-lg);
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: var(--shadow-soft);
+            border: 1px solid var(--border-light);
+            margin-bottom: 1.5rem;
+        }
+
+        .big-rating {
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--primary-dark);
+            line-height: 1;
+        }
+
+        .star-row {
+            color: #FFC107;
+            font-size: 1.1rem;
+            margin: 6px 0;
+        }
+
+        .reviews-count {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+        }
+
+        .reviews-slider {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .review-card {
+            background: var(--bg-card);
+            border-radius: var(--radius-md);
+            padding: 1.25rem;
+            border: 1px solid var(--border-light);
+            box-shadow: var(--shadow-soft);
+        }
+
+        .review-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        .reviewer-name {
+            font-weight: 700;
+            font-size: 0.9rem;
+            color: var(--primary-dark);
+        }
+
+        .review-time {
+            font-size: 0.72rem;
+            color: var(--text-muted);
+        }
+
+        .review-text {
+            font-size: 0.83rem;
+            color: var(--text-main);
+            line-height: 1.45;
+            margin-bottom: 10px;
+        }
+
+        .owner-response {
+            background: var(--bg-body);
+            border-left: 3px solid var(--primary-gold);
+            padding: 8px 10px;
+            border-radius: 0 8px 8px 0;
+            font-size: 0.78rem;
+            color: var(--text-muted);
+        }
+
+        .owner-response strong {
+            color: var(--primary-dark);
+            display: block;
+            margin-bottom: 2px;
+        }
+
+        /* --- FOOTER & UNFUNCTIONAL SOCIAL LOGOS --- */
+        .footer {
+            background: var(--primary-dark);
+            color: #FFFFFF;
+            padding: 3rem 5% 2rem;
+            text-align: center;
+        }
+
+        .footer-logo {
+            font-size: 1.5rem;
+            color: #FFFFFF;
+            margin-bottom: 6px;
+        }
+
+        .footer-tagline {
+            font-size: 0.82rem;
+            color: #B5ACA7;
+            margin-bottom: 1.5rem;
+        }
+
+        .social-buttons-wrapper {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 1.8rem;
+        }
+
+        /* Explicitly Unfunctional Social Logos (as requested) */
+        .social-btn-unfunctional {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.08);
+            color: #FFFFFF;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            text-decoration: none;
+            cursor: pointer;
+            transition: var(--transition);
+            border: 1px solid rgba(255,255,255,0.12);
+            position: relative;
+        }
+
+        .social-btn-unfunctional:hover {
+            background: rgba(197, 155, 39, 0.3);
+            border-color: var(--primary-gold);
+        }
+
+        .footer-credits {
+            font-size: 0.75rem;
+            color: #8C827C;
+            border-top: 1px solid rgba(255,255,255,0.08);
+            padding-top: 1.2rem;
+        }
+
+        /* --- FIXED FLOATING MOBILE BOOKING BAR --- */
+        .floating-bottom-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-top: 1px solid var(--border-light);
+            padding: 10px 5%;
+            z-index: 1000;
+            box-shadow: 0 -5px 25px rgba(0, 0, 0, 0.08);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .floating-info {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .floating-price-label {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-weight: 600;
+        }
+
+        .floating-salon-name {
+            font-size: 0.92rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+            line-height: 1.1;
+        }
+
+        .btn-whatsapp-float {
+            background: linear-gradient(135deg, #25D366, #10B24A);
+            color: #FFFFFF;
+            border: none;
+            padding: 11px 20px;
+            border-radius: var(--radius-pill);
+            font-weight: 700;
+            font-size: 0.88rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.35);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn-whatsapp-float:active {
+            transform: scale(0.96);
+        }
+
+        /* --- BOOKING MODAL (SLIDE UP SHEET) --- */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(4px);
+            z-index: 2000;
+            display: none;
+            justify-content: center;
+            align-items: flex-end; /* Slides from bottom on mobile */
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        @media (min-width: 600px) {
+            .modal-overlay {
+                align-items: center;
+            }
+        }
+
+        .modal-overlay.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .booking-sheet {
+            background: var(--bg-card);
+            width: 100%;
+            max-width: 500px;
+            border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+            padding: 1.8rem 1.5rem 2rem;
+            box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.2);
+            position: relative;
+            transform: translateY(100%);
+            transition: transform 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        @media (min-width: 600px) {
+            .booking-sheet {
+                border-radius: var(--radius-lg);
+                transform: translateY(20px);
+            }
+        }
+
+        .modal-overlay.active .booking-sheet {
+            transform: translateY(0);
+        }
+
+        .sheet-drag-pill {
+            width: 40px;
+            height: 4px;
+            background: #E0E0E0;
+            border-radius: 2px;
+            margin: 0 auto 1rem;
+        }
+
+        .close-sheet-btn {
+            position: absolute;
+            top: 18px;
+            right: 18px;
+            background: #F2ECE7;
+            border: none;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: var(--primary-dark);
+            font-size: 0.9rem;
+        }
+
+        .sheet-header {
+            text-align: center;
+            margin-bottom: 1.4rem;
+        }
+
+        .sheet-title {
+            font-size: 1.35rem;
+            color: var(--primary-dark);
+        }
+
+        .sheet-subtitle {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .form-field {
+            margin-bottom: 1rem;
+        }
+
+        .form-field label {
+            display: block;
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+            margin-bottom: 5px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .form-input, .form-select {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid var(--border-light);
+            background: var(--bg-body);
+            border-radius: var(--radius-md);
+            font-size: 0.9rem;
+            color: var(--text-main);
+            outline: none;
+            transition: var(--transition);
+        }
+
+        .form-input:focus, .form-select:focus {
+            border-color: var(--primary-gold);
+            background: #FFF;
+        }
+
+        .form-row-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .btn-confirm-whatsapp {
+            width: 100%;
+            background: linear-gradient(135deg, #25D366, #128C7E);
+            color: #FFFFFF;
+            border: none;
+            padding: 14px;
+            border-radius: var(--radius-pill);
+            font-weight: 700;
+            font-size: 0.95rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.3);
+            margin-top: 1.2rem;
+        }
+
+        /* Toast notification for unfunctional social buttons */
+        .toast-msg {
+            position: fixed;
+            top: 75px;
+            left: 50%;
+            transform: translateX(-50%) translateY(-20px);
+            background: var(--primary-dark);
+            color: #FFF;
+            padding: 8px 18px;
+            border-radius: var(--radius-pill);
+            font-size: 0.8rem;
+            font-weight: 500;
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.3s ease;
+            z-index: 3000;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+        }
+
+        .toast-msg.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        /* Desktop responsiveness rules */
+        @media (min-width: 900px) {
+            .mobile-menu-btn { display: none; }
+            .hero-title { font-size: 3.2rem; }
+            .location-flex {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 1.5rem;
+            }
+            .map-container { height: 100%; min-height: 280px; }
+            .reviews-slider {
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 899px) {
+            .nav-menu { display: none; }
+            .mobile-menu-btn { display: block; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- TOAST NOTIFICATION FOR UNFUNCTIONAL SOCIAL LINKS -->
+    <div id="toastMsg" class="toast-msg">Social media preview — links are currently unfunctional for editing</div>
+
+    <!-- STICKY NAVBAR -->
+    <nav class="navbar">
+        <a href="#home" class="logo-box">
+            <img src="logo.png" alt="LaVi's Logo" onerror="this.style.display='none'; document.getElementById('fallbackLogo').style.display='flex';">
+            <div id="fallbackLogo" class="logo-fallback" style="display:none;">L</div>
+            <div class="logo-text-group">
+                <span class="logo-title">LaVi's Salon</span>
+                <span class="logo-sub">Beauty & Nail Studio</span>
+            </div>
+        </a>
+
+        <!-- Desktop Menu -->
+        <ul class="nav-menu">
+            <li><a href="#home" class="nav-link">Home</a></li>
+            <li><a href="#services" class="nav-link">Services</a></li>
+            <li><a href="#location" class="nav-link">Location</a></li>
+            <li><a href="#reviews" class="nav-link">Reviews</a></li>
+            <li><a href="#contact" class="nav-link">Contact</a></li>
+        </ul>
+
+        <!-- Mobile Drawer Toggle -->
+        <button class="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Toggle Navigation Menu">
+            <i class="fas fa-bars-staggered"></i>
+        </button>
+    </nav>
+
+    <!-- MOBILE DRAWER MENU -->
+    <div class="mobile-drawer" id="mobileDrawer">
+        <a href="#home" onclick="closeMobileMenu()"><span>Home</span> <i class="fas fa-chevron-right"></i></a>
+        <a href="#services" onclick="closeMobileMenu()"><span>Services & Gallery</span> <i class="fas fa-chevron-right"></i></a>
+        <a href="#location" onclick="closeMobileMenu()"><span>Location & Map</span> <i class="fas fa-chevron-right"></i></a>
+        <a href="#reviews" onclick="closeMobileMenu()"><span>Client Reviews</span> <i class="fas fa-chevron-right"></i></a>
+        <a href="#contact" onclick="closeMobileMenu()"><span>Contact Us</span> <i class="fas fa-chevron-right"></i></a>
+    </div>
+
+    <!-- 1. HOME SECTION -->
+    <section class="hero-section" id="home">
+        <div class="hero-badge-pill">
+            <i class="fas fa-star" style="color: #FFC107;"></i>
+            <span>4.9 ★ Rating (129 Google Reviews)</span>
+        </div>
+
+        <h1 class="hero-title">LaVi's Beauty Parlour <span>& Nail Studio</span></h1>
+        
+        <p class="hero-description">
+            Bangalore's premier destination for professional hair styling, step cuts, luxury nail extensions, keratin therapies, and customized beauty care.
+        </p>
+
+        <div class="hero-highlights">
+            <div class="tag-chip"><i class="fas fa-user-shield"></i> Women-Owned</div>
+            <div class="tag-chip"><i class="fas fa-wallet"></i> Budget Friendly</div>
+            <div class="tag-chip"><i class="fas fa-location-dot"></i> S.G. Palya</div>
+        </div>
+
+        <div class="hero-actions">
+            <button onclick="openBookingSheet()" class="btn-gold">
+                <i class="fab fa-whatsapp"></i> Instant WhatsApp Booking
+            </button>
+            <a href="#services" class="btn-outline-dark">Explore Services</a>
+        </div>
+    </section>
+
+    <!-- 2. SERVICES SECTION WITH VECTOR LOGOS -->
+    <section id="services">
+        <div class="section-header">
+            <span class="section-subtitle">Our Expertise</span>
+            <h2 class="section-title">Salon Services & Studio</h2>
+        </div>
+
+        <div class="services-grid">
+            <!-- Service 1: Hair Cuts & Styling -->
+            <div class="service-card">
+                <div class="service-logo-box">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M19 3L13 9.3M19 21L13 14.7M9.6 11.3C10.5 10.4 10.5 9 9.6 8.1C8.7 7.2 7.3 7.2 6.4 8.1C5.5 9 5.5 10.4 6.4 11.3C7.3 12.2 8.7 12.2 9.6 11.3ZM9.6 15.9C10.5 15 10.5 13.6 9.6 12.7C8.7 11.8 7.3 11.8 6.4 12.7C5.5 13.6 5.5 15 6.4 15.9C7.3 16.8 8.7 16.8 9.6 15.9Z" stroke="#C59B27" stroke-width="2" stroke-linecap="round" fill="none"/>
+                    </svg>
+                </div>
+                <div class="service-info">
+                    <h3 class="service-name">Hair Styling & Cuts</h3>
+                    <p class="service-desc">Expert Layer cuts, Step cuts, Feather trims, and custom face-framing styles by skilled beauticians.</p>
+                    <button class="service-book-btn" onclick="openBookingSheet('Haircut (Layer / Step / Trim)')">Book Haircut <i class="fas fa-arrow-right"></i></button>
+                </div>
+            </div>
+
+            <!-- Service 2: Nail Studio & Art -->
+            <div class="service-card">
+                <div class="service-logo-box">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M12 2C9.2 2 7 4.2 7 7V17C7 19.8 9.2 22 12 22C14.8 22 17 19.8 17 17V7C17 4.2 14.8 2 12 2ZM12 4C13.1 4 14 4.9 14 6H10C10 4.9 10.9 4 12 4Z" fill="#C59B27"/>
+                    </svg>
+                </div>
+                <div class="service-info">
+                    <h3 class="service-name">Nail Studio & Art</h3>
+                    <p class="service-desc">Acrylic & Gel extensions, French tips, custom nail art, overlays, and long-lasting nail gloss.</p>
+                    <button class="service-book-btn" onclick="openBookingSheet('Nail Art & Extension')">Book Nail Art <i class="fas fa-arrow-right"></i></button>
+                </div>
+            </div>
+
+            <!-- Service 3: Keratin & Hair Care -->
+            <div class="service-card">
+                <div class="service-logo-box">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M12 2.69L15.95 8.22C17.37 10.2 18 12.08 18 13.88C18 17.26 15.31 20 12 20C8.69 20 6 17.26 6 13.88C6 12.08 6.63 10.2 8.05 8.22L12 2.69Z" fill="#C59B27"/>
+                    </svg>
+                </div>
+                <div class="service-info">
+                    <h3 class="service-name">Keratin & Spa</h3>
+                    <p class="service-desc">Smoothing keratin treatment, herbal hair oil massage, hair coloring, and deep scalp conditioning.</p>
+                    <button class="service-book-btn" onclick="openBookingSheet('Keratin Treatment')">Book Keratin <i class="fas fa-arrow-right"></i></button>
+                </div>
+            </div>
+
+            <!-- Service 4: Skin Care & Facials -->
+            <div class="service-card">
+                <div class="service-logo-box">
+                    <svg viewBox="0 0 24 24">
+                        <circle cx="12" cy="12" r="9" stroke="#C59B27" stroke-width="2" fill="none"/>
+                        <path d="M8 11C8.5 11 9 10.5 9 10C9 9.5 8.5 9 8 9C7.5 9 7 9.5 7 10C7 10.5 7.5 11 8 11Z" fill="#C59B27"/>
+                        <path d="M16 11C16.5 11 17 10.5 17 10C17 9.5 16.5 9 16 9C15.5 9 15 9.5 15 10C15 10.5 15.5 11 16 11Z" fill="#C59B27"/>
+                        <path d="M12 16C14 16 15 14.5 15 14.5H9C9 14.5 10 16 12 16Z" fill="#C59B27"/>
+                    </svg>
+                </div>
+                <div class="service-info">
+                    <h3 class="service-name">Facials & Glow Care</h3>
+                    <p class="service-desc">Relaxing face massages, fruit glow facials, skin brightening, eyebrow threading, and clean waxing.</p>
+                    <button class="service-book-btn" onclick="openBookingSheet('Facial / Face Massage')">Book Facial <i class="fas fa-arrow-right"></i></button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Beautician Academy Highlight Card -->
+        <div class="course-card">
+            <span class="course-tag"><i class="fas fa-graduation-cap"></i> Academy Course</span>
+            <h3 class="course-title">Professional Beautician Course</h3>
+            <p class="course-desc">Turn your passion for beauty into a lucrative career. Learn skincare, facials, makeup, hair care, threading, waxing, and salon hygiene from certified trainers.</p>
+            <ul class="course-features">
+                <li><i class="fas fa-check-circle"></i> Practical hands-on training with industry tools</li>
+                <li><i class="fas fa-check-circle"></i> Certification to start your own beauty salon</li>
+                <li><i class="fas fa-check-circle"></i> Batch duration: 15 Mar - 20 Aug (Limited seats)</li>
+            </ul>
+            <button onclick="openBookingSheet('Beautician Course Inquiry')" class="btn-gold" style="width: 100%; justify-content: center;">
+                Enroll / Inquire Course
+            </button>
+        </div>
+
+        <!-- Gallery Grid (8 Placeholders) -->
+        <div style="margin-top: 3.5rem;">
+            <div class="section-header" style="margin-bottom: 1.5rem;">
+                <span class="section-subtitle">Real Client Results</span>
+                <h3 class="section-title">Our Work Gallery</h3>
+            </div>
+
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="w1.jpg" alt="Gallery Photo 1" onerror="this.src='https://via.placeholder.com/300x300/F2ECE7/2A1E1A?text=w1.jpg'">
+                    <span class="gallery-overlay-tag">Haircut</span>
+                </div>
+                <div class="gallery-item">
+                    <img src="w2.jpg" alt="Gallery Photo 2" onerror="this.src='https://via.placeholder.com/300x300/F2ECE7/2A1E1A?text=w2.jpg'">
+                    <span class="gallery-overlay-tag">Nail Art</span>
+                </div>
+                <div class="gallery-item">
+                    <img src="w3.jpg" alt="Gallery Photo 3" onerror="this.src='https://via.placeholder.com/300x300/F2ECE7/2A1E1A?text=w3.jpg'">
+                    <span class="gallery-overlay-tag">Keratin</span>
+                </div>
+                <div class="gallery-item">
+                    <img src="w4.jpg" alt="Gallery Photo 4" onerror="this.src='https://via.placeholder.com/300x300/F2ECE7/2A1E1A?text=w4.jpg'">
+                    <span class="gallery-overlay-tag">Pedicure</span>
+                </div>
+                <div class="gallery-item">
+                    <img src="w5.jpg" alt="Gallery Photo 5" onerror="this.src='https://via.placeholder.com/300x300/F2ECE7/2A1E1A?text=w5.jpg'">
+                    <span class="gallery-overlay-tag">Facial</span>
+                </div>
+                <div class="gallery-item">
+                    <img src="w6.jpg" alt="Gallery Photo 6" onerror="this.src='https://via.placeholder.com/300x300/F2ECE7/2A1E1A?text=w6.jpg'">
+                    <span class="gallery-overlay-tag">Coloring</span>
+                </div>
+                <div class="gallery-item">
+                    <img src="w7.jpg" alt="Gallery Photo 7" onerror="this.src='https://via.placeholder.com/300x300/F2ECE7/2A1E1A?text=w7.jpg'">
+                    <span class="gallery-overlay-tag">Waxing</span>
+                </div>
+                <div class="gallery-item">
+                    <img src="w8.jpg" alt="Gallery Photo 8" onerror="this.src='https://via.placeholder.com/300x300/F2ECE7/2A1E1A?text=w8.jpg'">
+                    <span class="gallery-overlay-tag">Studio</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. LOCATION SECTION -->
+    <section id="location" style="background: #F5EFEE;">
+        <div class="section-header">
+            <span class="section-subtitle">Easy Access</span>
+            <h2 class="section-title">Visit Our Salon</h2>
+        </div>
+
+        <div class="location-flex">
+            <div class="location-card">
+                <div class="info-row">
+                    <div class="info-icon"><i class="fas fa-location-dot"></i></div>
+                    <div class="info-content">
+                        <strong>Address</strong>
+                        <p>No:2, 3rd Cross Rd, Bharathi Layout, Venkateshwara Layout, S.G. Palya, Bengaluru, Karnataka 560029</p>
+                    </div>
+                </div>
+
+                <div class="info-row">
+                    <div class="info-icon"><i class="fas fa-map-pin"></i></div>
+                    <div class="info-content">
+                        <strong>Plus Code & Landmark</strong>
+                        <p>WJJ4+2R Bengaluru, Karnataka (Near Christ University Road)</p>
+                    </div>
+                </div>
+
+                <div class="info-row">
+                    <div class="info-icon"><i class="fas fa-clock"></i></div>
+                    <div class="info-content">
+                        <strong>Operating Hours</strong>
+                        <p>Open Daily · 10:00 AM – 9:00 PM</p>
+                    </div>
+                </div>
+
+                <div class="info-row">
+                    <div class="info-icon"><i class="fas fa-phone"></i></div>
+                    <div class="info-content">
+                        <strong>Direct Phone Call</strong>
+                        <p><a href="tel:08088832731" style="color: var(--primary-dark); text-decoration: none; font-weight: 700;">080888 32731</a></p>
+                    </div>
+                </div>
+
+                <a href="https://maps.google.com/?q=No:2,+3rd+Cross+Rd,+Bharathi+Layout,+Venkateshwara+Layout,+S.G.+Palya,+Bengaluru,+Karnataka+560029" target="_blank" class="btn-gold" style="width: 100%; justify-content: center; margin-top: 0.8rem;">
+                    <i class="fas fa-diamond-turn-right"></i> Open in Google Maps
+                </a>
+            </div>
+
+            <div class="map-container">
+                <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3888.804230894528!2d77.6074128!3d12.9202517!2m3!1f0!2f0!3f0!2m3!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bae14ffb3b85671%3A0x6b779427b0eb3eb9!2sBharathi%20Layout%2C%20S.G.%20Palya%2C%20Bengaluru%2C%20Karnataka%20560029!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin" 
+                    allowfullscreen="" 
+                    loading="lazy">
+                </iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. REVIEWS SECTION -->
+    <section id="reviews">
+        <div class="section-header">
+            <span class="section-subtitle">Verified Feedback</span>
+            <h2 class="section-title">Client Reviews</h2>
+        </div>
+
+        <div class="reviews-summary">
+            <div class="big-rating">4.9</div>
+            <div class="star-row">
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+                <i class="fas fa-star"></i>
+            </div>
+            <p class="reviews-count">Based on <strong>129 verified reviews</strong> on Google Maps</p>
+        </div>
+
+        <div class="reviews-slider">
+            <div class="review-card">
+                <div class="review-header">
+                    <span class="reviewer-name">Sri Vardhini Baskaran</span>
+                    <span class="review-time">5 months ago</span>
+                </div>
+                <div class="star-row" style="font-size: 0.8rem; margin: 0 0 6px;"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                <p class="review-text">"Done my haircut today & I'm very happy with the result. I have been doing my pedicure & waxing here for the past 6 months & I am really satisfied with their service."</p>
+                <div class="owner-response">
+                    <strong>Response from owner:</strong> "Nothing matches a happy customer's shout out. Thank you very much for your appreciation!"
+                </div>
+            </div>
+
+            <div class="review-card">
+                <div class="review-header">
+                    <span class="reviewer-name">Aishu Aadhi1</span>
+                    <span class="review-time">5 months ago</span>
+                </div>
+                <div class="star-row" style="font-size: 0.8rem; margin: 0 0 6px;"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                <p class="review-text">"So happy with the hair cut and colouring, excellent service. Worth paying for the service.... literally loved it..."</p>
+                <div class="owner-response">
+                    <strong>Response from owner:</strong> "Thanks for the great review. It means a lot to us and motivates us!"
+                </div>
+            </div>
+
+            <div class="review-card">
+                <div class="review-header">
+                    <span class="reviewer-name">Snehal Jadhav</span>
+                    <span class="review-time">5 months ago</span>
+                </div>
+                <div class="star-row" style="font-size: 0.8rem; margin: 0 0 6px;"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                <p class="review-text">"I recently visited for a haircut and had a wonderful experience. I went with a step cut, and I am so happy with how it turned out! The stylist took time to give me helpful hair care tips!"</p>
+                <div class="owner-response">
+                    <strong>Response from owner:</strong> "Elated to see your positive review. This will inspire us next time!"
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. CONTACT & FOOTER SECTION -->
+    <footer id="contact" class="footer">
+        <h3 class="footer-logo brand-font">LaVi's Beauty Parlour</h3>
+        <p class="footer-tagline">Best Salon & Nail Studio in S.G. Palya, Bangalore</p>
+
+        <!-- Explicitly Unfunctional Social Buttons (for editing later) -->
+        <div class="social-buttons-wrapper">
+            <a href="javascript:void(0)" class="social-btn-unfunctional" onclick="showUnfunctionalToast('Instagram')" title="Instagram (Unfunctional for edit)">
+                <i class="fab fa-instagram"></i>
+            </a>
+            <a href="javascript:void(0)" class="social-btn-unfunctional" onclick="showUnfunctionalToast('Facebook')" title="Facebook (Unfunctional for edit)">
+                <i class="fab fa-facebook-f"></i>
+            </a>
+            <a href="javascript:void(0)" class="social-btn-unfunctional" onclick="showUnfunctionalToast('YouTube')" title="YouTube (Unfunctional for edit)">
+                <i class="fab fa-youtube"></i>
+            </a>
+        </div>
+
+        <p style="font-size: 0.82rem; color: #D2C8C2; margin-bottom: 1rem;">
+            Call Us: <a href="tel:08088832731" style="color: var(--primary-gold); text-decoration: none;">080888 32731</a> | 
+            WhatsApp: <a href="https://wa.me/918088832731" style="color: #25D366; text-decoration: none;">+91 80888 32731</a>
+        </p>
+
+        <div class="footer-credits">
+            &copy; 2026 LaVi's Beauty Parlour & Nail Studio. All rights reserved.
+        </div>
+    </footer>
+
+    <!-- FIXED FLOATING BOTTOM BAR (MOBILE READY) -->
+    <div class="floating-bottom-bar">
+        <div class="floating-info">
+            <span class="floating-price-label">Book Appointment</span>
+            <span class="floating-salon-name">LaVi's Beauty Studio</span>
+        </div>
+        <button onclick="openBookingSheet()" class="btn-whatsapp-float">
+            <i class="fab fa-whatsapp" style="font-size: 1.1rem;"></i> Direct Book
+        </button>
+    </div>
+
+    <!-- BOOKING SLIDE-UP SHEET MODAL -->
+    <div class="modal-overlay" id="bookingSheetOverlay">
+        <div class="booking-sheet">
+            <div class="sheet-drag-pill"></div>
+            <button class="close-sheet-btn" onclick="closeBookingSheet()"><i class="fas fa-times"></i></button>
+
+            <div class="sheet-header">
+                <h3 class="sheet-title brand-font">Book Appointment</h3>
+                <p class="sheet-subtitle">Sends direct details to LaVi's WhatsApp (+91 80888 32731)</p>
+            </div>
+
+            <form id="whatsappForm" onsubmit="handleFormWhatsApp(event)">
+                <div class="form-field">
+                    <label>Your Full Name</label>
+                    <input type="text" id="custName" class="form-input" placeholder="e.g. Ananya Sharma" required>
+                </div>
+
+                <div class="form-field">
+                    <label>Select Service</label>
+                    <select id="custService" class="form-select" required>
+                        <option value="">-- Choose Salon Service --</option>
+                        <option value="Haircut (Layer / Step / Trim)">Haircut (Layer / Step Cut)</option>
+                        <option value="Hair Colouring / Highlights">Hair Colouring / Highlights</option>
+                        <option value="Keratin Treatment">Keratin Treatment & Spa</option>
+                        <option value="Nail Art & Extension">Nail Studio / Extensions</option>
+                        <option value="Pedicure & Manicure">Pedicure & Manicure</option>
+                        <option value="Facial / Face Massage">Facial & Skin Care</option>
+                        <option value="Waxing & Threading">Waxing & Threading</option>
+                        <option value="Beautician Course Inquiry">Beautician Course Inquiry</option>
+                    </select>
+                </div>
+
+                <div class="form-row-2">
+                    <div class="form-field">
+                        <label>Preferred Date</label>
+                        <input type="date" id="custDate" class="form-input" required>
+                    </div>
+                    <div class="form-field">
+                        <label>Preferred Time</label>
+                        <input type="time" id="custTime" class="form-input" required>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-confirm-whatsapp">
+                    <i class="fab fa-whatsapp" style="font-size: 1.2rem;"></i> Confirm via WhatsApp
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        // Mobile Drawer Toggle
+        function toggleMobileMenu() {
+            const drawer = document.getElementById('mobileDrawer');
+            drawer.classList.toggle('active');
+        }
+
+        function closeMobileMenu() {
+            document.getElementById('mobileDrawer').classList.remove('active');
+        }
+
+        // Open Booking Sheet with optional pre-selected service
+        function openBookingSheet(serviceName = '') {
+            const overlay = document.getElementById('bookingSheetOverlay');
+            overlay.classList.add('active');
+            document.body.style.overflow = 'hidden';
+
+            if (serviceName) {
+                const select = document.getElementById('custService');
+                for (let i = 0; i < select.options.length; i++) {
+                    if (select.options[i].value.includes(serviceName) || select.options[i].text.includes(serviceName)) {
+                        select.selectedIndex = i;
+                        break;
+                    }
+                }
+            }
+
+            // Set default date to today
+            const dateInput = document.getElementById('custDate');
+            if (!dateInput.value) {
+                const today = new Date().toISOString().split('T')[0];
+                dateInput.value = today;
+            }
+        }
+
+        function closeBookingSheet() {
+            const overlay = document.getElementById('bookingSheetOverlay');
+            overlay.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Close on clicking backdrop
+        document.getElementById('bookingSheetOverlay').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeBookingSheet();
+            }
+        });
+
+        // WhatsApp Direct Formatting
+        function handleFormWhatsApp(event) {
+            event.preventDefault();
+
+            const name = document.getElementById('custName').value.trim();
+            const service = document.getElementById('custService').value;
+            const date = document.getElementById('custDate').value;
+            const time = document.getElementById('custTime').value;
+
+            const targetPhone = "918088832731";
+
+            const messageText = `Hello LaVi's Beauty Parlour,
+
+I would like to book an appointment!
+
+• Name: ${name}
+• Service: ${service}
+• Date: ${date}
+• Time: ${time}
+
+Please confirm availability. Thank you!`;
+
+            const encodedMessage = encodeURIComponent(messageText);
+            const whatsappURL = `https://wa.me/${targetPhone}?text=${encodedMessage}`;
+
+            window.open(whatsappURL, '_blank');
+            closeBookingSheet();
+        }
+
+        // Show toast for unfunctional social buttons
+        function showUnfunctionalToast(platform) {
+            const toast = document.getElementById('toastMsg');
+            toast.textContent = `${platform} button placeholder — edit href link when ready`;
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 2500);
+        }
+    </script>
+</body>
+</html>
